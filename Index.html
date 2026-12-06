@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zyxo App — Download APK</title>
+<style>
+:root{
+  --bg:#05070c; --panel:#0b1520; --panel2:#0e1c29; --line:rgba(94,205,255,.16);
+  --cyan:#22d3ee; --green:#34d399; --pink:#fb7185; --text:#e8f6ff; --muted:#7e9bb0;
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-tap-highlight-color:transparent}
+body{min-height:100vh;background:
+ radial-gradient(900px 500px at 85% -10%,rgba(34,211,238,.16),transparent 60%),
+ radial-gradient(700px 500px at 0% 10%,rgba(52,211,153,.10),transparent 55%),
+ var(--bg);color:var(--text)}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+header{position:sticky;top:0;z-index:30;background:rgba(5,9,15,.78);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.nav{max-width:1120px;margin:auto;display:flex;align-items:center;gap:12px;padding:13px 18px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:.06em}
+.mark{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,#22d3ee,#34d399);color:#031018;font-weight:900;box-shadow:0 8px 24px rgba(34,211,238,.25)}
+.brand small{display:block;font-size:9px;color:var(--muted);letter-spacing:.22em;font-weight:700}
+.spacer{flex:1}
+.tabs{display:flex;gap:7px;background:rgba(255,255,255,.04);padding:4px;border-radius:12px;border:1px solid var(--line)}
+.tab{border:0;background:transparent;color:#9fb9cb;padding:9px 15px;border-radius:9px;font-size:12px;font-weight:800;cursor:pointer;letter-spacing:.05em}
+.tab.active{background:linear-gradient(100deg,#22d3ee,#34d399);color:#021018}
+main{max-width:1120px;margin:auto;padding:26px 18px 70px}
+.hero{padding:30px 0 8px;display:grid;gap:18px}
+.badge{display:inline-flex;align-items:center;gap:8px;align-self:start;background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.25);color:#8ceaff;border-radius:99px;padding:7px 13px;font-size:11px;font-weight:800;letter-spacing:.14em}
+.dot{width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 10px #34d399}
+h1{font-size:clamp(30px,6vw,50px);line-height:1.05;letter-spacing:-.02em;background:linear-gradient(180deg,#fff,#67dcff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:#8ba8bd;max-width:660px;line-height:1.65;font-size:15px}
+.stats{display:flex;gap:10px;flex-wrap:wrap}
+.stat{background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:14px;padding:11px 15px;font-size:12px;color:#9fb9cb}
+.stat b{display:block;color:#fff;font-size:19px;margin-bottom:2px}
+.search{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;padding:4px 6px 4px 16px;max-width:520px}
+.search input{flex:1;background:none;border:0;color:#fff;outline:none;padding:12px 0;font-size:14px}
+.search button{border:0;border-radius:11px;padding:11px 16px;background:linear-gradient(100deg,#22d3ee,#34d399);color:#021018;font-weight:800;cursor:pointer}
+.section{margin-top:32px}
+.sectionHead{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:16px}
+.sectionHead h2{font-size:21px;color:#dff5ff}
+.sectionHead span{font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{position:relative;overflow:hidden;background:linear-gradient(160deg,rgba(17,33,48,.94),rgba(7,13,21,.96));border:1px solid var(--line);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:15px;transition:.25s;box-shadow:0 20px 45px rgba(0,0,0,.35)}
+.card:hover{transform:translateY(-3px);border-color:rgba(34,211,238,.38)}
+.card:before{content:'';position:absolute;inset:-40% 55% auto auto;width:180px;height:180px;background:radial-gradient(circle,rgba(34,211,238,.16),transparent 70%);pointer-events:none}
+.appTop{display:flex;gap:14px;align-items:center}
+.icon{width:64px;height:64px;border-radius:18px;object-fit:cover;background:#0a1420;border:1px solid rgba(255,255,255,.09);box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.appName{font-weight:850;font-size:17px;line-height:1.25}
+.meta{display:flex;gap:7px;flex-wrap:wrap;margin-top:7px}
+.tag{font-size:10px;font-weight:800;letter-spacing:.08em;color:#8ceaff;background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.2);padding:4px 8px;border-radius:99px}
+.tag.green{color:#8ff5cd;background:rgba(52,211,153,.1);border-color:rgba(52,211,153,.22)}
+.desc{color:#93b0c4;font-size:13px;line-height:1.6;min-height:42px}
+.dl{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto}
+.count{font-size:11px;color:#6d8ba1;font-weight:700}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:13px;padding:12px 17px;font-weight:850;font-size:12px;letter-spacing:.04em;cursor:pointer;background:linear-gradient(100deg,#22d3ee,#34d399);color:#021018;box-shadow:0 8px 22px rgba(34,211,238,.18);transition:.18s}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:rgba(255,255,255,.06);color:#c9f0ff;border:1px solid var(--line);box-shadow:none}
+.btn.danger{background:rgba(251,113,133,.14);color:#ffb7c2;border:1px solid rgba(251,113,133,.35);box-shadow:none}
+.empty{border:1px dashed rgba(120,220,255,.25);border-radius:20px;padding:44px 20px;text-align:center;color:#7f9bb3;background:rgba(255,255,255,.02)}
+.login{max-width:400px;margin:45px auto;background:linear-gradient(160deg,rgba(14,28,41,.95),rgba(7,13,21,.97));border:1px solid var(--line);border-radius:24px;padding:32px;text-align:center;box-shadow:0 25px 70px rgba(0,0,0,.45)}
+.login h2{font-size:24px;margin-bottom:6px}
+.login p{color:var(--muted);font-size:13px;margin-bottom:22px;line-height:1.6}
+input,textarea{width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(120,220,255,.18);color:#fff;border-radius:13px;padding:13px 14px;font-size:14px;outline:none;transition:.2s}
+input:focus,textarea:focus{border-color:#22d3ee;box-shadow:0 0 0 3px rgba(34,211,238,.13)}
+label{display:block;font-size:10px;letter-spacing:.17em;color:#7e9bb0;font-weight:850;margin:16px 0 7px}
+textarea{min-height:95px;resize:vertical;line-height:1.55}
+.form{max-width:680px;background:linear-gradient(160deg,rgba(14,28,41,.94),rgba(7,13,21,.96));border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:0 20px 55px rgba(0,0,0,.35)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.upload{display:flex;align-items:center;gap:15px;border:1px dashed rgba(120,220,255,.3);background:rgba(34,211,238,.05);border-radius:16px;padding:14px;cursor:pointer;transition:.2s}
+.upload:hover{border-color:#22d3ee;background:rgba(34,211,238,.09)}
+.upload input{display:none}
+.uploadIcon{width:56px;height:56px;border-radius:15px;object-fit:cover;background:#0a1420;border:1px solid rgba(255,255,255,.1)}
+.uploadText b{display:block;font-size:13px;color:#dff5ff}
+.uploadText span{font-size:11px;color:#7e9bb0}
+.actions{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.adminList{margin-top:20px;display:grid;gap:11px}
+.adminItem{display:flex;gap:13px;align-items:center;background:rgba(10,19,29,.9);border:1px solid var(--line);border-radius:17px;padding:13px}
+.adminItem img{width:52px;height:52px;border-radius:14px;object-fit:cover;background:#0a1420}
+.adminItem .info{flex:1;min-width:0}
+.adminItem b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.adminItem span{font-size:11px;color:#7e9bb0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,15px);background:#22d3ee;color:#021018;padding:12px 20px;border-radius:12px;font-weight:850;font-size:13px;opacity:0;transition:.25s;z-index:99;box-shadow:0 12px 30px rgba(34,211,238,.25)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.hidden{display:none!important}
+footer{text-align:center;color:#54748a;font-size:11px;letter-spacing:.16em;padding:24px 18px 40px;border-top:1px solid rgba(255,255,255,.05)}
+@media(max-width:640px){.row{grid-template-columns:1fr}.sectionHead{flex-direction:column;align-items:flex-start}}
+</style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <div class="brand">
+      <div class="mark">Z</div>
+      <div>ZYXO APP<small>APK DOWNLOAD CENTER</small></div>
+    </div>
+    <div class="spacer"></div>
+    <div class="tabs">
+      <button class="tab active" id="tabUser">USER</button>
+      <button class="tab" id="tabAdmin">ADMIN</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="userPage">
+    <div class="hero">
+      <div class="badge"><span class="dot"></span>AMAN • CEPAT • GRATIS</div>
+      <h1>Download Aplikasi Android<br>Dengan Mudah</h1>
+      <p>Temukan aplikasi APK yang dipublikasikan oleh admin Zyxo App. Periksa nama, versi, dan deskripsi sebelum mengunduh file.</p>
+      <div class="search">
+        <input id="searchInput" placeholder="Cari nama aplikasi...">
+        <button onclick="renderUser()">CARI</button>
+      </div>
+      <div class="stats">
+        <div class="stat"><b id="statApps">0</b>Aplikasi tersedia</div>
+        <div class="stat"><b id="statDownloads">0</b>Total download</div>
+        <div class="stat"><b id="statUpdated">Hari ini</b>Diperbarui</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="sectionHead">
+        <h2>Aplikasi Tersedia</h2>
+        <span id="resultCount">0 aplikasi</span>
+      </div>
+      <div class="grid" id="appGrid"></div>
+    </div>
+  </section>
+
+  <section id="adminPage" class="hidden">
+    <div id="adminLogin" class="login">
+      <div class="mark" style="margin:0 auto 16px">Z</div>
+      <h2>Admin Access</h2>
+      <p>Masukkan password admin untuk mengelola aplikasi yang dipublikasikan di Zyxo App.</p>
+      <input id="adminPass" type="password" placeholder="Password admin">
+      <br><br>
+      <button class="btn" style="width:100%;justify-content:center" onclick="adminLogin()">MASUK KE DASHBOARD</button>
+    </div>
+
+    <div id="adminPanel" class="hidden">
+      <div class="section">
+        <div class="sectionHead">
+          <h2>Tambah / Edit Aplikasi</h2>
+          <span>Semua perubahan langsung tampil di halaman user</span>
+        </div>
+        <div class="form">
+          <input type="hidden" id="editId">
+          <label>NAMA APLIKASI</label>
+          <input id="appName" placeholder="Contoh: Neon Strike FPS">
+          <div class="row">
+            <div>
+              <label>VERSI</label>
+              <input id="appVersion" placeholder="1.0.0">
+            </div>
+            <div>
+              <label>UKURAN FILE</label>
+              <input id="appSize" placeholder="Contoh: 24 MB">
+            </div>
+          </div>
+          <label>LINK FILE APK</label>
+          <input id="apkUrl" placeholder="https://www.zyxo-app.net/files/aplikasi.apk">
+          <label>UNGGAH IKON APLIKASI</label>
+          <label class="upload" for="iconFile">
+            <img id="iconPreview" class="uploadIcon" src="" alt="">
+            <div class="uploadText">
+              <b>Pilih atau seret gambar ikon</b>
+              <span>Format PNG, JPG, WEBP • Maksimal 2 MB</span>
+            </div>
+            <input id="iconFile" type="file" accept="image/*" onchange="handleIconFile(this)">
+          </label>
+          <label>DESKRIPSI APLIKASI</label>
+          <textarea id="appDesc" placeholder="Jelaskan fitur utama aplikasi..."></textarea>
+          <div class="actions">
+            <button class="btn" onclick="saveApp()">SIMPAN & PUBLIKASIKAN</button>
+            <button class="btn ghost" onclick="clearForm()">RESET FORM</button>
+          </div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="sectionHead">
+          <h2>Daftar Aplikasi</h2>
+          <span id="adminCount">0 aplikasi</span>
+        </div>
+        <div class="adminList" id="adminList"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>ZYXO APP • HTTPS://WWW.ZYXO-APP.NET</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+const KEY='zyxo_apk_store_v2';
+const ADMIN_PASSWORD='N3on$tr1ke-Adm1n#2026!xQ7';
+let apps=JSON.parse(localStorage.getItem(KEY)||'[]');
+let iconData='';
+const $=id=>document.getElementById(id);
+const DEFAULT_ICON='data:image/svg+xml;utf8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#34d399"/></linearGradient></defs><rect width="128" height="128" rx="28" fill="#081420"/><rect x="16" y="16" width="96" height="96" rx="22" fill="url(#g)" opacity=".16"/><path d="M44 38h40l-22 26h22L46 92l10-26H36z" fill="url(#g)"/></svg>`);
+
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2000)}
+function save(){localStorage.setItem(KEY,JSON.stringify(apps))}
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function iconOf(a){return a.icon||DEFAULT_ICON}
+
+function renderUser(){
+  const q=($('searchInput').value||'').toLowerCase();
+  const list=apps.filter(a=>a.name.toLowerCase().includes(q)||String(a.desc||'').toLowerCase().includes(q));
+  const box=$('appGrid');
+  $('statApps').textContent=apps.length;
+  $('statDownloads').textContent=apps.reduce((n,a)=>n+(a.downloads||0),0);
+  $('resultCount').textContent=list.length+' aplikasi';
+  if(!list.length){
+    box.innerHTML='<div class="empty">'+(q?'Tidak ada aplikasi yang cocok dengan pencarianmu.':'Belum ada aplikasi yang dipublikasikan.<br>Admin dapat menambahkannya dari menu ADMIN.')+'</div>';
+    return;
+  }
+  box.innerHTML=list.map(a=>`
+    <article class="card">
+      <div class="appTop">
+        <img class="icon" src="${esc(iconOf(a))}" alt="Ikon ${esc(a.name)}">
+        <div>
+          <div class="appName">${esc(a.name)}</div>
+          <div class="meta">
+            <span class="tag">v${esc(a.version||'1.0.0')}</span>
+            <span class="tag green">${esc(a.size||'UKURAN TIDAK DISET')}</span>
+            <span class="tag">APK</span>
+          </div>
+        </div>
+      </div>
+      <div class="desc">${esc(a.desc||'Tidak ada deskripsi.')}</div>
+      <div class="dl">
+        <span class="count">${a.downloads||0} DOWNLOAD</span>
+        <a class="btn" href="${esc(a.apk)}" target="_blank" rel="noopener" onclick="increaseDownload('${a.id}')">⬇ DOWNLOAD</a>
+      </div>
+    </article>`).join('');
+}
+
+function renderAdmin(){
+  const box=$('adminList');
+  $('adminCount').textContent=apps.length+' aplikasi';
+  if(!apps.length){box.innerHTML='<div class="empty">Belum ada aplikasi. Tambahkan aplikasi pertamamu melalui form di atas.</div>';return}
+  box.innerHTML=apps.map(a=>`
+    <div class="adminItem">
+      <img src="${esc(iconOf(a))}" alt="">
+      <div class="info">
+        <b>${esc(a.name)}</b>
+        <span>v${esc(a.version||'1.0.0')} • ${a.downloads||0} download</span>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button class="btn ghost" onclick="editApp('${a.id}')">EDIT</button>
+        <button class="btn danger" onclick="deleteApp('${a.id}')">HAPUS</button>
+      </div>
+    </div>`).join('');
+}
+
+function saveApp(){
+  const name=$('appName').value.trim();
+  const apk=$('apkUrl').value.trim();
+  if(!name||!apk){toast('Nama dan link APK wajib diisi');return}
+  const data={
+    id:$('editId').value||crypto.randomUUID(),
+    name,apk,icon:iconData,
+    version:$('appVersion').value.trim()||'1.0.0',
+    size:$('appSize').value.trim()||'-',
+    desc:$('appDesc').value.trim(),
+    downloads:0
+  };
+  const old=apps.find(a=>a.id===data.id);
+  if(old)data.downloads=old.downloads||0;
+  apps=[data,...apps.filter(a=>a.id!==data.id)];
+  save();renderUser();renderAdmin();clearForm();toast('Aplikasi berhasil dipublikasikan');
+}
+function editApp(id){
+  const a=apps.find(x=>x.id===id);if(!a)return;
+  $('editId').value=a.id;$('appName').value=a.name;$('apkUrl').value=a.apk;
+  iconData=a.icon||'';$('appVersion').value=a.version||'';$('appSize').value=a.size||'';
+  $('appDesc').value=a.desc||'';updatePreview();scrollTo({top:0,behavior:'smooth'});
+}
+function deleteApp(id){
+  if(!confirm('Hapus aplikasi ini secara permanen?'))return;
+  apps=apps.filter(a=>a.id!==id);save();renderUser();renderAdmin();toast('Aplikasi dihapus');
+}
+function clearForm(){
+  ['editId','appName','apkUrl','appVersion','appSize','appDesc'].forEach(i=>$(i).value='');
+  $('iconFile').value='';iconData='';updatePreview();
+}
+function increaseDownload(id){
+  const a=apps.find(x=>x.id===id);if(!a)return;
+  a.downloads=(a.downloads||0)+1;save();renderUser();
+}
+function handleIconFile(input){
+  const file=input.files[0];
+  if(!file)return;
+  if(file.size>2*1024*1024){toast('Ukuran ikon maksimal 2 MB');input.value='';return}
+  const reader=new FileReader();
+  reader.onload=e=>{
+    iconData=e.target.result;
+    updatePreview();
+    $('previewText').innerHTML='<b>Ikon berhasil diunggah</b><span>'+esc(file.name)+'</span>';
+  };
+  reader.readAsDataURL(file);
+}
+function updatePreview(){
+  $('iconPreview').src=iconData||DEFAULT_ICON;
+  if(!$('previewText').querySelector('b')) $('previewText').innerHTML='<b>Pilih gambar ikon</b><span>Format PNG, JPG, WEBP • Maksimal 2 MB</span>';
+}
+function adminLogin(){
+  if($('adminPass').value===ADMIN_PASSWORD){
+    $('adminLogin').classList.add('hidden');$('adminPanel').classList.remove('hidden');
+    renderAdmin();toast('Selamat datang, Admin');
+  }else toast('Password admin salah');
+}
+function showUser(){
+  $('tabUser').classList.add('active');$('tabAdmin').classList.remove('active');
+  $('userPage').classList.remove('hidden');$('adminPage').classList.add('hidden');
+}
+function showAdmin(){
+  $('tabAdmin').classList.add('active');$('tabUser').classList.remove('active');
+  $('userPage').classList.add('hidden');$('adminPage').classList.remove('hidden');
+}
+$('tabUser').onclick=showUser;
+$('tabAdmin').onclick=showAdmin;
+$('searchInput').addEventListener('input',renderUser);
+renderUser();renderAdmin();updatePreview();
+</script>
+</body>
+                                                       </html>
